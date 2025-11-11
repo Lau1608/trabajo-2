@@ -1,0 +1,407 @@
+---
+title: "trabajo 2 td"
+output: html_document
+date: "2025-11-03"
+---
+
+## ELECCIÓN DEL MEJOR DESTINO DE ERASMUS COMO ESTUDIANTE DE ESTADÍSTICA DE LA US PARA EL PRÓXIMO CURSO
+Un estudiante del grado de estadística de la Universidad de Sevilla quiere ordenar según los siguientes criterios cual el el mejor destino de Erasmus para realizar el próximo curso.
+La mayoría de los datos han sido proporcionados por una compañera que se fue el año pasado de Erasmus y estodió estas posibilidades, entre otras, para elegir su destino. La información sobre los títulos necesarios para solicitar el destino y el número de meses han sido consultados directamente en la página web de la US.
+
+Estos son los criterios y subcriterios a tener en cuenta:
+$$
+\begin{array}{l}
+C_1: \text{Número de meses: duración del Erasmus} \\
+C_2: \text{Idioma} \\
+    C_(21): \text {Títulos necesarios: Títulos de idioma necesarios para solicitar el destino}\\
+    C_(22): \text {Idioma clases: Idioma en el que se imparten las clases}\\
+C_3: \text{Precio} \\
+  C_(31): \text {Precio pisos: Precio de alquiler de los pisos de estudiantes}\\
+  C_(32): \text {Coste de vida}\\
+\end{array}
+$$
+
+Todos los criterios son a minimizar excepto el número de meses
+
+Los destinos entre los que debe decidir son:
+$$
+\begin{array}{l}
+A_1: \text{Nantes} \\
+A_2: \text{Bologna} \\
+A_3: \text{Padova} \\
+\end{array}
+$$
+
+Estas son las matrices de decisión:
+
+. De los criterios
+$$
+\begin{array}{lccc}
+\textbf{Criterios} & C_1: \text{NumeroMeses} & C_2: \text{Idioma} & C_3: \text{Precio}  \\[4pt]
+C_1: \text{NumeroMeses} & 1 & 3 & 2  \\[4pt]
+C_2: \text{Idioma} & 1/3 & 1 & 1/3  \\[4pt]
+C_3: \text{Precio} & 1/2 & 3 & 1 \\[4pt]
+\end{array}
+$$
+
+
+. De cada uno de los criterios que presentas subcriterios:
+
+Criterio idioma
+$$
+\begin{array}{lccc}
+\textbf{Idioma} & C_(21): \text{Títulos necesarios} & C_(22): \text{Idioma clases} \\[4pt]
+C_(21): \text{Títulos necesarios} & 1 & 6  \\[4pt]
+C_(22): \text{Idioma clases} & 1/6 & 1  \\[4pt]
+\end{array}
+$$
+
+Criterio precio
+$$
+\begin{array}{lccc}
+\textbf{Precio} & C_(31): \text{Precio pisos} & C_(32): \text{Coste de vida}\\[4pt]
+C_(31): \text{Precio pisos} & 1 & 2 \\[4pt]
+C_(32): \text{Coste de vida} & 1/2 & 1\\[4pt]
+\end{array}
+$$
+
+
+. Matrices de decisión de los Criterios / Alternativas
+
+Número de meses
+$$
+\begin{array}{lccc}
+\textbf{Número meses} & A_1: \text{Nantes} & A_2: \text{Bologna} & A_3: \text{Padova} \\[4pt]
+A_1: \text{Nantes} & 1 & 3 & 1/4 \\[4pt]
+A_2: \text{Bologna} & 1/3 & 1 & 1/7 \\[4pt]
+A_3: \text{Padova} & 4 & 7 & 1 \\[4pt] 
+\end{array}
+$$
+
+Títulos necesarios
+$$
+\begin{array}{lccc}
+\textbf{Títulos necesarios} & A_1: \text{Nantes} & A_2: \text{Bologna} & A_3: \text{Padova} \\[4pt]
+A_1: \text{Nantes} & 1 & 1/5 & 1/2 \\[4pt]
+A_2: \text{Bologna} & 5 & 1 & 3 \\[4pt]
+A_3: \text{Padova} & 2 & 3 & 1 \\[4pt] 
+\end{array}
+$$
+
+Idioma clases
+$$
+\begin{array}{lccc}
+\textbf{Idioma clases} & A_1: \text{Nantes} & A_2: \text{Bologna} & A_3: \text{Padova}\\[4pt]
+A_1: \text{Nantes} & 1 & 6 & 2 \\[4pt]
+A_2: \text{Bologna} & 1/6 & 1 & 1/3 \\[4pt]
+A_3: \text{Padova} & 1/2 & 3 & 1 \\[4pt] 
+\end{array}
+$$
+
+Precio pisos
+$$
+\begin{array}{lccc}
+\textbf{Precio pisos} & A_1: \text{Nantes} & A_2: \text{Bologna} & A_3: \text{Padova} \\[4pt]
+A_1: \text{Nantes} & 1 & 3 & 1 \\[4pt]
+A_2: \text{Bologna} & 1/3 & 1 & 1/4 \\[4pt]
+A_3: \text{Padova} & 1 & 4 & 1 \\[4pt] 
+\end{array}
+$$
+
+Coste de vida
+$$
+\begin{array}{lccc}
+\textbf{Coste vida} & A_1: \text{Nantes} & A_2: \text{Bologna} & A_3: \text{Padova} \\[4pt]
+A_1: \text{Nantes} & 1 & 6 & 2 \\[4pt]
+A_2: \text{Bologna} & 1/6 & 1 & 1/3 \\[4pt]
+A_3: \text{Padova} & 1/2 & 3 & 1 \\[4pt] 
+\end{array}
+$$
+
+
+Cargamos funciones
+```{r}
+source("teoriadecision_funciones_multicriterio.R")
+source("teoriadecision_funciones_multicriterio_diagram.R")
+source("teoriadecision_funciones_multicriterio_utiles.R")
+```
+
+
+
+
+## MÉTODO AHP
+CON EL PAQUETE AHP
+
+Usamos la aplicación externa de R RunGUI para crear el fichero en formato ahp. Para ello, ejecutamos en la consola de R, creamos el documento y lo guardamos en el espacio de trabajo del archivo:
+
+library(ahp)
+ahp::RunGUI()
+
+Cargamos el fichero y el paquete ahp, y usamos la función calculate que: Recorre todo el árbol jerárquico, calcula los pesos locales y globales de cada elemento, evalúa la consistencia de las matrices de comparación con índice de consistencia de Saaty y guarda los resultados directamente dentro del objeto AHP.
+```{r}
+library(ahp)
+datos = Load("ejmultinivel.ahp copia")
+Calculate(datos)
+```
+
+```{r}
+Visualize(datos)
+```
+
+
+Calculamos los pesos locales de los criterios, subcriterios y alternativas 
+```{r}
+t2 = AnalyzeTable(datos, variable = "priority", sort = "orig")
+formattable::as.htmlwidget(t2)
+```
+
+Los pesos locales son las importancias relativas dentro de un mismo nivel jerárquico, es decir, qué tan importante es cada elemento respecto a los otros elementos de su mismo nivel.
+
+Vemos que:
+    - Nantes es la mejor alternativa frente al idioma de las clases, el precio de los pisos, y el coste de vida 
+
+    - Bologna es la mejor alternativa frente a los títulos necesarios
+    
+    - Padova es la mejor alternativa frente al número de meses y al precio de los pisos (donde empata con Naten al tener un peso local muy próximos)
+
+En la columna de las inconsistencias ninguna supera el 10%, por loq ue consideramos una inconsistencia adecuada
+
+
+Calculamos los pesos globales:
+```{r}
+t1 = AnalyzeTable(datos, sort = "orig")
+formattable::as.htmlwidget(t1)
+```
+
+Vemos que la mejor alternativa es Padova (mayor peso global)
+
+
+CON R STUDIO
+
+PESOS LOCALES CRITERIOS/SUBCRITERIOS
+
+Pesos locales de los Criterios (C1, C2 y C3)
+```{r}
+n.criterios = c("NumMeses", "Idioma", "Precio")
+tn1 = multicriterio.crea.matrizvaloraciones_mej(c(3, 2, 1/3), 3, n.criterios)
+stn1 = multicriterio.metodoAHP.variante1.autovectormayorautovalor(tn1)
+(vnp1 = round(stn1$valoraciones.ahp, 4))
+```
+
+Idioma (C21, C22)
+```{r}
+n.criterio2 = c("TitulosNecesarios", "IdiosmaClases")
+tn2 = multicriterio.crea.matrizvaloraciones_mej(c(6), 2, n.criterio2)
+stn2 = multicriterio.metodoAHP.variante1.autovectormayorautovalor(tn2)
+(vnp2 = round(stn2$valoraciones.ahp, 4))
+```
+
+Precio (C31, C32)
+```{r}
+n.criterio3 = c("TitulosNecesarios", "IdiosmaClases")
+tn3 = multicriterio.crea.matrizvaloraciones_mej(c(2), 2, n.criterio3)
+stn3 = multicriterio.metodoAHP.variante1.autovectormayorautovalor(tn3)
+(vnp3 = round(stn3$valoraciones.ahp, 4))
+```
+
+Pesos locales finales de los criterios (5)
+```{r}
+c1 = 0.5278
+c21 = 0.1396 * 0.8571
+c22 = 0.1396 * 0.1429
+c31 = 0.3325 * 0.6667
+c32 = 0.3325 * 0.3333
+
+crisub = c(c1, c21, c22, c31, c32)
+crisub
+```
+
+
+
+PESOS LOCALES ALTERNATIVAS
+
+Criterio Número de meses
+```{r}
+n.alternativas = c("Nantes", "Bologna", "Padova")
+tabc1<- multicriterio.crea.matrizvaloraciones_mej(c(3, 1/4, 1/7), 3, n.alternativas)
+solc1<- multicriterio.metodoAHP.variante1.autovectormayorautovalor(tabc1)
+(vpnc1<- round(solc1$valoraciones.ahp, 4))
+```
+
+Títulos necesario
+```{r}
+tabc21<- multicriterio.crea.matrizvaloraciones_mej(c(1/5, 1/2, 3), 3, n.alternativas)
+solc21<- multicriterio.metodoAHP.variante1.autovectormayorautovalor(tabc21)
+(vpnc21<- round(solc21$valoraciones.ahp, 4))
+```
+
+Idioma clases
+```{r}
+tabc22<- multicriterio.crea.matrizvaloraciones_mej(c(6, 2, 1/3), 3, n.alternativas)
+solc22<- multicriterio.metodoAHP.variante1.autovectormayorautovalor(tabc22)
+(vpnc22<- round(solc22$valoraciones.ahp, 4))
+```
+
+Precio pisos
+```{r}
+tabc31<- multicriterio.crea.matrizvaloraciones_mej(c(3, 1, 1/4), 3, n.alternativas)
+solc31<- multicriterio.metodoAHP.variante1.autovectormayorautovalor(tabc31)
+(vpnc31<- round(solc31$valoraciones.ahp, 4))
+```
+
+Coste de vida
+```{r}
+tabc32<- multicriterio.crea.matrizvaloraciones_mej(c(6, 2, 1/3), 3, n.alternativas)
+solc32<- multicriterio.metodoAHP.variante1.autovectormayorautovalor(tabc32)
+(vpnc32<- round(solc32$valoraciones.ahp, 4))
+```
+
+
+PESOS GLOBALES
+Metemos los datos de los pesos locales que hemos calculados d elas alternativas en una matric
+```{r}
+matper = matrix(c(0.2109, 0.0841, 0.7049,
+                  0.1220, 0.6483, 0.2297,
+                  0.6, 0.1, 0.3, 
+                  0.4161, 0.1260, 0.4579,
+                  0.6, 0.1, 0.3), ncol = 3, nrow = 5, byrow = T)
+pond.globales = crisub %*% matper
+colnames(pond.globales) = n.alternativas
+pond.globales
+```
+
+Por tanto, la mejor opción es Pavoda, con una ponderación global del 54.027%
+
+
+## MÉTODO PROMETHEE
+```{r}
+source("teoriadecision_funciones_multicriterio.R")
+source("teoriadecision_funciones_multicriterio_diagram.R")
+source("teoriadecision_funciones_multicriterio_utiles.R")
+```
+
+Introducimos los datos poniendo los subcriterios como criterios, obteniendo así 5 criterios:
+Títulos necesarios: 1 = ningún idioma, 2 = B1 inglés, 3 = B1 otro, 4 = B2 inglés, 5 = B2 otro
+Idioma clases: 1 = español, 2 = inglés, 3 = combina iglés con otro, 4 = todo en otro idioma
+```{r}
+matdecision<- multicriterio.crea.matrizdecision(vector_matporfilas = c(10, 5, 2, 400, 1020,
+                                                                       6, 3, 3, 410, 840,
+                                                                       9, 2, 4, 460, 800), 
+                                                numalternativas = 3, numcriterios = 5,
+                                                v.nombresalt = paste0("e",1:3),
+                                                v.nombrescri = paste0("criterion",1:5)
+)
+
+tab.fpref01 = matrix(c(
+# func, qi, pi, si
+3, 0, 5,0,
+3, 0, 3,0,
+3, 0, 2, 0,
+3, 0, 430,0,
+3, 0, 900,0
+), nrow = 5,ncol = 4,byrow = T)
+
+pesos.criterios01 = c(0.40,0.10,0.30,0.20, 0.4)
+```
+
+
+PROMETHEE 1
+```{r}
+promethee1<- multicriterio.metodo.promethee_i(matdecision, pesos.criterios01, tab.fpref01)
+promethee1
+```
+
+La mejor alternativa será aquella con mayor flujo de entrada y menor flujo de salida En este caso, el mayor flujo de salida lo tiene la alternativa 2, bastante mayor en comparación al de las otras alternativas. Y lo opuesto ocurre para el flujo de entrada, la alternativa 2 tiene un flujo bastante menor al de las otras dos alternativas. 
+
+```{r}
+require("qgraph");
+qgraph(promethee1$tablarelacionsupera)
+```
+
+El gráfico nos indica que que las alternativas 1 y 3 son preferidas respecto a la alternativas 2, ya que las flechas de ambas apuntan a esta.
+
+Como las alternativas 1 y 3 presentan flujos muy similares y en el gráfico no tienen ninguna flecha que las relacione, no podemos dar una preferencia clara entre ellas.
+
+Ahora, aplicamos el método Promethee II para dar un orden de las alternativas.
+
+PROMETHEE 2
+```{r}
+promethee2<- multicriterio.metodo.promethee_ii(matdecision, pesos.criterios01, tab.fpref01)
+promethee2
+```
+
+Calculados los flujos netos vemos claramente que a2 es notable inferior a los de a1 u a3, y que el flujo de a3 es el mayor de todos
+
+```{r}
+qgraph(promethee2$tablarelacionsupera)
+```
+
+En este gráfico, a diferencia del de Promethee I, si se muestra la preferencia entre a y a3, siendo a3 preferida a a1
+
+Por tanto, ya sí podemos establecer el orden de las anternativas con la siguiente función.
+
+```{r}
+order(promethee2$vflujos.netos, decreasing=T)
+```
+
+Por tanto, la mejor alternativa es la 3 (Bologna)
+
+
+PROMETHEE WINDOWS
+Aplicamos la función del método
+```{r}
+res = multicriterio.metodo.promethee_windows(matdecision, tab.fpref01, pesos.criterios01,
+fminmax = c("max","min","min","min", "min") )
+```
+
+Generamos las salidas para ser imprimidas de un modo más elegante. Esta tabla muestra la información por apartados introducidos en el problema resuelto con Promethee:
+```{r}
+res02 = multicriterio.metodo.promethee_windows_kableExtra(res)
+res02$tabEscenario
+```
+
+Esta otra, muestra la ordenación de las alternativas(ei):
+```{r}
+res02$tabAcciones
+```
+
+Por tanto, la ordenación es:
+```{r}
+rownames(res$Acciones)
+```
+
+(Padova, Nantes, Bologna)
+
+## ELECTREE
+Para este criterio vamos a pedir que el numero de meses se igual o superior a 9, es decir, un curso académico entero.
+
+Introducimos la matriz de decisión:
+```{r}
+matdecision<- multicriterio.crea.matrizdecision(vector_matporfilas = c(10, 5, 2, 400, 1020,
+                                                                       6, 3, 3, 410, 840,
+                                                                       9, 2, 4, 460, 800), 
+                                                numalternativas = 3, numcriterios = 5,
+)
+```
+
+```{r}
+sol = multicriterio.metodoELECTRE_I(matdecision, pesos.criterios01, nivel.concordancia.minimo.alpha = 0.7, no.se.compensan = c(9, Inf, Inf, Inf, Inf), que.alternativas = T)
+qgraph::qgraph(sol$relacion.dominante)
+```
+
+```{r}
+sol$nucleo_aprox
+```
+
+
+Dado que no hemso obtenido ninguna relación con la primera iteración, probamos a reducir alpha
+```{r}
+sol = multicriterio.metodoELECTRE_I(matdecision, pesos.criterios01, nivel.concordancia.minimo.alpha = 0.6, no.se.compensan = c(9, Inf, Inf, Inf, Inf), que.alternativas = T)
+qgraph::qgraph(sol$relacion.dominante)
+```
+
+```{r}
+sol$nucleo_aprox
+```
+
+Conla segunda iteración obtenemos un sólo valor en el núcleo, lo cual nos indica que la solución óptima al problema planteado es la primera (Nantes)
